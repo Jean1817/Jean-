@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全球三相工业电压与国家分类查询表</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .search-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #searchInput {
+            padding: 12px;
+            width: 80%;
+            max-width: 500px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .table-container {
+            overflow-x: auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #009879;
+            color: #ffffff;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .eu-yes {
+            background-color: #003399;
+            color: white;
+        }
+        .eu-no {
+            background-color: #e0e0e0;
+            color: #666;
+        }
+        .dev-advanced {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .dev-developing {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        .note {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌍 全球三相工业电压查询系统</h1>
+    
+    <div class="search-container">
+        <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="🔍 输入国家名称搜索 (例如: 德国, 中国, 巴西)...">
+    </div>
+
+    <div class="table-container">
+        <table id="voltageTable">
+            <thead>
+                <tr>
+                    <th>国家/地区</th>
+                    <th>洲别</th>
+                    <th>三相工业电压 (Line-to-Line)</th>
+                    <th>频率 (Hz)</th>
+                    <th>是否为欧盟 (EU)</th>
+                    <th>发展水平 (IMF标准)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 亚洲 -->
+                <!-- 东亚 -->
+                <tr>
+                    <td>中华人民共和国 (China)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>蒙古 (Mongolia)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>朝鲜 (North Korea)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>韩国 (South Korea)</td>
+                    <td>亚洲</td>
+                    <td>220V / 380V / 440V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>日本 (Japan)</td>
+                    <td>亚洲</td>
+                    <td>200V / 220V</td>
+                    <td>50 / 60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+
+                <!-- 东南亚 -->
+                <tr>
+                    <td>越南 (Vietnam)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>老挝 (Laos)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>柬埔寨 (Cambodia)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>泰国 (Thailand)</td>
+                    <td>亚洲</td>
+                    <td>380V / 400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>缅甸 (Myanmar)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>马来西亚 (Malaysia)</td>
+                    <td>亚洲</td>
+                    <td>400V / 415V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>新加坡 (Singapore)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>文莱 (Brunei)</td>
+                    <td>亚洲</td>
+                    <td>415V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>菲律宾 (Philippines)</td>
+                    <td>亚洲</td>
+                    <td>220V / 230V / 440V / 460V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>印度尼西亚 (Indonesia)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>东帝汶 (Timor-Leste)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+
+                <!-- 南亚 -->
+                <tr>
+                    <td>印度 (India)</td>
+                    <td>亚洲</td>
+                    <td>400V / 415V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>巴基斯坦 (Pakistan)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>孟加拉国 (Bangladesh)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>尼泊尔 (Nepal)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>不丹 (Bhutan)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>斯里兰卡 (Sri Lanka)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>马尔代夫 (Maldives)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+
+                <!-- 中亚 -->
+                <tr>
+                    <td>哈萨克斯坦 (Kazakhstan)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>吉尔吉斯斯坦 (Kyrgyzstan)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>塔吉克斯坦 (Tajikistan)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>乌兹别克斯坦 (Uzbekistan)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>土库曼斯坦 (Turkmenistan)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+
+                <!-- 西亚 -->
+                <tr>
+                    <td>阿富汗 (Afghanistan)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>伊朗 (Iran)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>伊拉克 (Iraq)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>叙利亚 (Syria)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>约旦 (Jordan)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>黎巴嫩 (Lebanon)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>以色列 (Israel)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>巴勒斯坦 (Palestine)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>沙特阿拉伯 (Saudi Arabia)</td>
+                    <td>亚洲</td>
+                    <td>380V / 400V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>巴林 (Bahrain)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>卡塔尔 (Qatar)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>科威特 (Kuwait)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>阿拉伯联合酋长国 (UAE)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>阿曼 (Oman)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>也门 (Yemen)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>格鲁吉亚 (Georgia)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>亚美尼亚 (Armenia)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>阿塞拜疆 (Azerbaijan)</td>
+                    <td>亚洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>土耳其 (Turkey)</td>
+                    <td>亚/欧</td>
+                    <td>380V / 400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>塞浦路斯 (Cyprus)</td>
+                    <td>亚洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+
+                <!-- 欧洲 -->
+                <!-- 北欧 -->
+                <tr>
+                    <td>冰岛 (Iceland)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>丹麦 (Denmark)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>挪威 (Norway)</td>
+                    <td>欧洲</td>
+                    <td>230V / 400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>瑞典 (Sweden)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>芬兰 (Finland)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+
+                <!-- 西欧 -->
+                <tr>
+                    <td>英国 (United Kingdom)</td>
+                    <td>欧洲</td>
+                    <td>400V / 415V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>爱尔兰 (Ireland)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>荷兰 (Netherlands)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>比利时 (Belgium)</td>
+                    <td>欧洲</td>
+                    <td>230V / 400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>卢森堡 (Luxembourg)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>法国 (France)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>摩纳哥 (Monaco)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>奥地利 (Austria)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>瑞士 (Switzerland)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>列支敦士登 (Liechtenstein)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+
+                <!-- 东欧 -->
+                <tr>
+                    <td>俄罗斯 (Russia)</td>
+                    <td>欧洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>白俄罗斯 (Belarus)</td>
+                    <td>欧洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>乌克兰 (Ukraine)</td>
+                    <td>欧洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>摩尔多瓦 (Moldova)</td>
+                    <td>欧洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>爱沙尼亚 (Estonia)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>拉脱维亚 (Latvia)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>立陶宛 (Lithuania)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>波兰 (Poland)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>捷克 (Czechia)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>斯洛伐克 (Slovakia)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>匈牙利 (Hungary)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>保加利亚 (Bulgaria)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+
+                <!-- 南欧 -->
+                <tr>
+                    <td>葡萄牙 (Portugal)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>西班牙 (Spain)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>安道尔 (Andorra)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>意大利 (Italy)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>梵蒂冈 (Vatican)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>圣马力诺 (San Marino)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>马耳他 (Malta)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>希腊 (Greece)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>阿尔巴尼亚 (Albania)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>塞尔维亚 (Serbia)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>黑山 (Montenegro)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>克罗地亚 (Croatia)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>斯洛文尼亚 (Slovenia)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-yes">是</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>波斯尼亚和黑塞哥维那 (Bosnia and Herzegovina)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>北马其顿 (North Macedonia)</td>
+                    <td>欧洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+
+                <!-- 非洲 -->
+                <!-- 北非 -->
+                <tr>
+                    <td>埃及 (Egypt)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>利比亚 (Libya)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>突尼斯 (Tunisia)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>阿尔及利亚 (Algeria)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>摩洛哥 (Morocco)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+
+                <!-- 西非 -->
+                <tr>
+                    <td>毛里塔尼亚 (Mauritania)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>塞内加尔 (Senegal)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>冈比亚 (Gambia)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>马里 (Mali)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>布基纳法索 (Burkina Faso)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>几内亚 (Guinea)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>几内亚比绍 (Guinea-Bissau)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>佛得角 (Cape Verde)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>塞拉利昂 (Sierra Leone)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>利比里亚 (Liberia)</td>
+                    <td>非洲</td>
+                    <td>440V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>科特迪瓦 (Ivory Coast)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>加纳 (Ghana)</td>
+                    <td>非洲</td>
+                    <td>415V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>多哥 (Togo)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>贝宁 (Benin)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>尼日尔 (Niger)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>尼日利亚 (Nigeria)</td>
+                    <td>非洲</td>
+                    <td>400V / 415V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+
+                <!-- 中非 -->
+                <tr>
+                    <td>乍得 (Chad)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>中非共和国 (Central African Republic)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>喀麦隆 (Cameroon)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>赤道几内亚 (Equatorial Guinea)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>加蓬 (Gabon)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>刚果（布） (Congo-Brazzaville)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>刚果（金） (Congo-Kinshasa)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>圣多美和普林西比 (São Tomé and Príncipe)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+
+                <!-- 东非 -->
+                <tr>
+                    <td>埃塞俄比亚 (Ethiopia)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>厄立特里亚 (Eritrea)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>索马里 (Somalia)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>吉布提 (Djibouti)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>肯尼亚 (Kenya)</td>
+                    <td>非洲</td>
+                    <td>415V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>坦桑尼亚 (Tanzania)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>乌干达 (Uganda)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>卢旺达 (Rwanda)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>布隆迪 (Burundi)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>苏丹 (Sudan)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>南苏丹 (South Sudan)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>塞舌尔 (Seychelles)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+
+                <!-- 南非 -->
+                <tr>
+                    <td>安哥拉 (Angola)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>赞比亚 (Zambia)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>马拉维 (Malawi)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>莫桑比克 (Mozambique)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>博茨瓦纳 (Botswana)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>纳米比亚 (Namibia)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>南非 (South Africa)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>斯威士兰 (Eswatini)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>莱索托 (Lesotho)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>马达加斯加 (Madagascar)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>科摩罗 (Comoros)</td>
+                    <td>非洲</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>毛里求斯 (Mauritius)</td>
+                    <td>非洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+
+                <!-- 北美洲 -->
+                <!-- 北美大陆 -->
+                <tr>
+                    <td>加拿大 (Canada)</td>
+                    <td>北美</td>
+                    <td>208V / 480V / 600V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>美国 (USA)</td>
+                    <td>北美</td>
+                    <td>208V / 240V / 480V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>墨西哥 (Mexico)</td>
+                    <td>北美</td>
+                    <td>220V / 440V / 480V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+
+                <!-- 中美洲 -->
+                <tr>
+                    <td>危地马拉 (Guatemala)</td>
+                    <td>北美</td>
+                    <td>220V / 380V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>伯利兹 (Belize)</td>
+                    <td>北美</td>
+                    <td>220V / 380V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>萨尔瓦多 (El Salvador)</td>
+                    <td>北美</td>
+                    <td>220V / 380V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>洪都拉斯 (Honduras)</td>
+                    <td>北美</td>
+                    <td>220V / 380V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>尼加拉瓜 (Nicaragua)</td>
+                    <td>北美</td>
+                    <td>220V / 380V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>哥斯达黎加 (Costa Rica)</td>
+                    <td>北美</td>
+                    <td>220V / 380V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>巴拿马 (Panama)</td>
+                    <td>北美</td>
+                    <td>220V / 380V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+
+                <!-- 加勒比地区 -->
+                <tr>
+                    <td>巴哈马 (Bahamas)</td>
+                    <td>北美</td>
+                    <td>240V / 415V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>古巴 (Cuba)</td>
+                    <td>北美</td>
+                    <td>380V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>牙买加 (Jamaica)</td>
+                    <td>北美</td>
+                    <td>220V / 380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>海地 (Haiti)</td>
+                    <td>北美</td>
+                    <td>380V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>多米尼加共和国 (Dominican Republic)</td>
+                    <td>北美</td>
+                    <td>220V / 380V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>圣基茨和尼维斯 (Saint Kitts and Nevis)</td>
+                    <td>北美</td>
+                    <td>230V / 400V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>安提瓜和巴布达 (Antigua and Barbuda)</td>
+                    <td>北美</td>
+                    <td>230V / 400V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>多米尼克 (Dominica)</td>
+                    <td>北美</td>
+                    <td>230V / 400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>圣卢西亚 (Saint Lucia)</td>
+                    <td>北美</td>
+                    <td>230V / 400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>巴巴多斯 (Barbados)</td>
+                    <td>北美</td>
+                    <td>230V / 400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>圣文森特和格林纳丁斯 (Saint Vincent and the Grenadines)</td>
+                    <td>北美</td>
+                    <td>230V / 400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>格林纳达 (Grenada)</td>
+                    <td>北美</td>
+                    <td>230V / 400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>特立尼达和多巴哥 (Trinidad and Tobago)</td>
+                    <td>北美</td>
+                    <td>240V / 415V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+
+                <!-- 南美洲 -->
+                <tr>
+                    <td>哥伦比亚 (Colombia)</td>
+                    <td>南美</td>
+                    <td>220V / 440V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>委内瑞拉 (Venezuela)</td>
+                    <td>南美</td>
+                    <td>220V / 380V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>圭亚那 (Guyana)</td>
+                    <td>南美</td>
+                    <td>240V / 415V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>苏里南 (Suriname)</td>
+                    <td>南美</td>
+                    <td>230V / 400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>厄瓜多尔 (Ecuador)</td>
+                    <td>南美</td>
+                    <td>220V / 380V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>秘鲁 (Peru)</td>
+                    <td>南美</td>
+                    <td>220V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>玻利维亚 (Bolivia)</td>
+                    <td>南美</td>
+                    <td>220V / 380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>巴西 (Brazil)</td>
+                    <td>南美</td>
+                    <td>220V / 380V / 440V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>智利 (Chile)</td>
+                    <td>南美</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>阿根廷 (Argentina)</td>
+                    <td>南美</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>乌拉圭 (Uruguay)</td>
+                    <td>南美</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>巴拉圭 (Paraguay)</td>
+                    <td>南美</td>
+                    <td>380V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+
+                <!-- 大洋洲 -->
+                <tr>
+                    <td>澳大利亚 (Australia)</td>
+                    <td>大洋洲</td>
+                    <td>400V / 415V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>新西兰 (New Zealand)</td>
+                    <td>大洋洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-advanced">发达国家</span></td>
+                </tr>
+                <tr>
+                    <td>巴布亚新几内亚 (Papua New Guinea)</td>
+                    <td>大洋洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>所罗门群岛 (Solomon Islands)</td>
+                    <td>大洋洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>瓦努阿图 (Vanuatu)</td>
+                    <td>大洋洲</td>
+                    <td>400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>斐济 (Fiji)</td>
+                    <td>大洋洲</td>
+                    <td>415V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>萨摩亚 (Samoa)</td>
+                    <td>大洋洲</td>
+                    <td>230V / 400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>基里巴斯 (Kiribati)</td>
+                    <td>大洋洲</td>
+                    <td>230V / 400V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>汤加 (Tonga)</td>
+                    <td>大洋洲</td>
+                    <td>240V / 415V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>密克罗尼西亚联邦 (Federated States of Micronesia)</td>
+                    <td>大洋洲</td>
+                    <td>120V / 208V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>帕劳 (Palau)</td>
+                    <td>大洋洲</td>
+                    <td>120V / 208V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>马绍尔群岛 (Marshall Islands)</td>
+                    <td>大洋洲</td>
+                    <td>120V / 208V</td>
+                    <td>60</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>图瓦卢 (Tuvalu)</td>
+                    <td>大洋洲</td>
+                    <td>240V / 415V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+                <tr>
+                    <td>瑙鲁 (Nauru)</td>
+                    <td>大洋洲</td>
+                    <td>240V / 415V</td>
+                    <td>50</td>
+                    <td><span class="badge eu-no">否</span></td>
+                    <td><span class="badge dev-developing">发展中国家</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="note">
+        <strong>注意：</strong> <br>
+        1. 发展水平参考 IMF (国际货币基金组织) 的 "Advanced Economies" 定义，其余归为发展中/新兴经济体。<br>
+        2. 工业电压通常指线电压。部分大国（如巴西、日本、美国）内部可能存在不同电压等级，表格列出的是最常见的工业标准。<br>
+        3. 对于数据缺失的国家，电压和频率信息基于区域标准和邻国产值进行了合理推断
+    </p>
+
+    <script>
+        function filterTable() {
+            var input, filter, table, tr, td, i, txtValue;
+            input = document.getElementById("searchInput");
+            filter = input.value.toUpperCase();
+            table = document.getElementById("voltageTable");
+            tr = table.getElementsByTagName("tr");
+
+            for (i = 1; i < tr.length; i++) { // 从1开始以跳过表头
+                td = tr[i].getElementsByTagName("td")[0]; // 第0列是国家名称
+                if (td) {
+                    txtValue = td.textContent || td.innerText;
+                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
